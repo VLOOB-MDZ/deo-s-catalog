@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gibson Les Paul Custom — Deo's Catalog | Premium Musical Instruments</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface":                   "#121414",
+            "surface-container-lowest":  "#0d0e0f",
+            "surface-container-low":     "#1b1c1c",
+            "surface-container":         "#1f2020",
+            "surface-container-high":    "#292a2a",
+            "surface-container-highest": "#343535",
+            "on-surface":                "#e3e2e2",
+            "on-surface-variant":        "#c4c7c7",
+            "outline":                   "#8e9192",
+            "outline-variant":           "#444748",
+            "primary":                   "#c8c6c5",
+            "secondary":                 "#ffb687",
+            "on-secondary":              "#512400",
+            "background":                "#121414",
+            "on-background":             "#e3e2e2",
+            "amber-accent":              "#C87941",
+          },
+          fontFamily: {
+            "display":    ["Libre Caslon Text", "serif"],
+            "sans":       ["Hanken Grotesk", "sans-serif"],
+            "label-caps": ["Hanken Grotesk", "sans-serif"],
+          },
+          fontSize: {
+            "label-caps":    ["12px", { lineHeight: "1.0",  letterSpacing: "0.1em", fontWeight: "700" }],
+            "price-display": ["24px", { lineHeight: "1.0",                          fontWeight: "600" }],
+            "headline-md":   ["32px", { lineHeight: "1.3",                          fontWeight: "400" }],
+            "headline-lg":   ["48px", { lineHeight: "1.2",                          fontWeight: "400" }],
+            "body-md":       ["16px", { lineHeight: "1.6",                          fontWeight: "400" }],
+            "body-lg":       ["18px", { lineHeight: "1.6",                          fontWeight: "400" }],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ── Noise / grain overlay ── */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.025;
+      z-index: 9998;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ── Ambient glow ── */
+    .ambient-glow {
+      box-shadow: 0 0 40px rgba(200, 121, 65, 0.1);
+    }
+
+    /* ── Tab states ── */
+    .tab-active {
+      border-bottom: 2px solid #C87941;
+      color: #C87941;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ── Image transition ── */
+    main img { transition: opacity 0.2s ease; }
+
+    /* ── Material Symbols normalise ── */
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* ── Custom scrollbar ── */
+    ::-webkit-scrollbar            { width: 6px; }
+    ::-webkit-scrollbar-track      { background: #0d0e0f; }
+    ::-webkit-scrollbar-thumb      { background: #343535; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover{ background: #444748; }
+
+    /* ── Mobile menu full-screen overlay ── */
+    #mobile-menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #0d0e0f;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow-y: auto;
+    }
+    #mobile-menu-overlay.open {
+      transform: translateX(0);
+    }
+
+    /* ── CTA amber button ── */
+    .btn-amber {
+      background-color: #C87941;
+      color: #000;
+      transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                  transform  0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-amber:hover  { box-shadow: 0 0 28px rgba(200, 121, 65, 0.55); transform: translateY(-1px); }
+    .btn-amber:active { transform: scale(0.97); }
+
+    /* ── CTA outline button ── */
+    .btn-outline {
+      border: 1px solid #c8c6c5;
+      color: #c8c6c5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-outline:hover { background-color: rgba(200,198,197,0.08); }
+
+    /* ── Quantity button ── */
+    .qty-btn {
+      width: 48px;
+      height: 48px;
+      border: 1px solid #444748;
+      color: #c4c7c7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .qty-btn:hover { border-color: #C87941; color: #C87941; }
+
+    /* ── Thumbnail active ── */
+    .thumbnail-btn { transition: border-color 0.2s ease; }
+
+    /* ── Related product card ── */
+    .related-card {
+      border-top: 1px solid transparent;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .related-card:hover { background-color: #1b1c1c; border-top-color: #C87941; }
+    .related-card .card-img {
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .related-card:hover .card-img { transform: scale(1.06); }
+
+    /* ── Spec table striped rows ── */
+    .spec-row:nth-child(odd)  { background-color: rgba(31, 32, 32, 0.5); }
+    .spec-row:nth-child(even) { background-color: transparent; }
+  </style>
+</head>
+
+<body class="bg-background text-on-surface overflow-x-hidden">
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════════════
+       MOBILE MENU OVERLAY
+  ════════════════════════════════════════════ -->
+  <div id="mobile-menu-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="flex flex-col h-full min-h-screen px-6 pt-6 pb-10">
+      <!-- Top bar: logo + close -->
+      <div class="flex items-center justify-between mb-10">
+        <a href="index.html" class="font-display text-[24px] leading-none text-primary tracking-tight">
+          Deo's Catalog
+        </a>
+        <button id="mobile-close-btn"
+                class="w-12 h-12 inline-flex items-center justify-center text-primary hover:text-secondary transition-colors"
+                aria-label="Close menu">
+          <span class="material-symbols-outlined text-[24px]">close</span>
+        </button>
+      </div>
+
+      <!-- Nav links -->
+      <nav class="flex flex-col gap-1 flex-1">
+        <a href="guitars.html"
+           class="font-display italic text-[28px] text-amber-accent py-4 border-b border-outline-variant/20 min-h-[64px] flex items-center leading-none">
+          Guitars
+        </a>
+        <a href="pianos.html"
+           class="font-display italic text-[28px] text-primary/70 hover:text-primary py-4 border-b border-outline-variant/20 min-h-[64px] flex items-center leading-none transition-colors">
+          Piano &amp; Keys
+        </a>
+        <a href="accessories.html"
+           class="font-display italic text-[28px] text-primary/70 hover:text-primary py-4 border-b border-outline-variant/20 min-h-[64px] flex items-center leading-none transition-colors">
+          Accessories
+        </a>
+        <a href="#"
+           class="font-display italic text-[28px] text-primary/70 hover:text-primary py-4 border-b border-outline-variant/20 min-h-[64px] flex items-center leading-none transition-colors">
+          Custom Shop
+        </a>
+      </nav>
+
+      <!-- Bottom CTA -->
+      <div class="mt-auto pt-8">
+        <a href="index.html"
+           class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors min-h-[48px] flex items-center gap-2">
+          <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+          BACK TO HOME
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════════ -->
+  <nav id="navbar"
+       class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/20 transition-[background-color] duration-300">
+    <div class="flex items-center justify-between px-5 md:px-16 py-4 max-w-[1440px] mx-auto">
+
+      <!-- Logo -->
+      <a href="index.html"
+         class="font-display text-[26px] md:text-[32px] leading-none text-primary tracking-tight">
+        Deo's Catalog
+      </a>
+
+      <!-- Desktop nav links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="guitars.html"
+           class="font-label-caps text-label-caps text-amber-accent border-b border-amber-accent pb-0.5 min-h-[48px] inline-flex items-center">
+          Guitars
+        </a>
+        <a href="pianos.html"
+           class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors min-h-[48px] inline-flex items-center">
+          Piano &amp; Keys
+        </a>
+        <a href="accessories.html"
+           class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors min-h-[48px] inline-flex items-center">
+          Accessories
+        </a>
+        <a href="#"
+           class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors min-h-[48px] inline-flex items-center">
+          Custom Shop
+        </a>
+      </div>
+
+      <!-- Icon strip -->
+      <div class="flex items-center">
+        <button class="w-12 h-12 inline-flex items-center justify-center text-primary hover:text-secondary transition-colors"
+                aria-label="Search">
+          <span class="material-symbols-outlined text-[22px]">search</span>
+        </button>
+        <button class="w-12 h-12 inline-flex items-center justify-center text-primary hover:text-secondary transition-colors"
+                aria-label="Cart">
+          <span class="material-symbols-outlined text-[22px]">shopping_cart</span>
+        </button>
+        <!-- Hamburger (mobile only) -->
+        <button id="hamburger-btn"
+                class="w-12 h-12 inline-flex items-center justify-center text-primary hover:text-secondary transition-colors md:hidden"
+                aria-label="Open menu" aria-expanded="false">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════════
+       MAIN
+  ════════════════════════════════════════════ -->
+  <main class="pt-[72px]">
+
+    <!-- ── Breadcrumb ── -->
+    <div class="px-5 md:px-16 max-w-[1440px] mx-auto pt-8 pb-4">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2">
+        <a href="index.html"
+           class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors">
+          Home
+        </a>
+        <span class="material-symbols-outlined text-[14px] text-on-surface-variant/40" aria-hidden="true">chevron_right</span>
+        <a href="guitars.html"
+           class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors">
+          Guitars
+        </a>
+        <span class="material-symbols-outlined text-[14px] text-on-surface-variant/40" aria-hidden="true">chevron_right</span>
+        <a href="guitars.html"
+           class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors">
+          Electric
+        </a>
+        <span class="material-symbols-outlined text-[14px] text-on-surface-variant/40" aria-hidden="true">chevron_right</span>
+        <span class="font-label-caps text-label-caps text-amber-accent">Gibson Les Paul Custom</span>
+      </nav>
+    </div>
+
+    <!-- ════════════════════════════════════════════
+         PRODUCT HERO
+    ════════════════════════════════════════════ -->
+    <section class="px-5 md:px-16 max-w-[1440px] mx-auto py-8 md:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-10 gap-6 lg:gap-10">
+
+        <!-- ── LEFT: Image Gallery (lg:col-span-6) ── -->
+        <div class="lg:col-span-6 flex flex-col gap-4">
+
+          <!-- Main image -->
+          <div class="relative aspect-square bg-surface-container-low ambient-glow overflow-hidden">
+            <img
+              id="main-product-image"
+              src="https://lh3.googleusercontent.com/aida/AP1WRLuszqIn9hcug6O4Xwmqpp8SyRwt4V_gJz5xCOhBr0wMCPe6OFn33SgkeF9BYIljFid3goXcoI3CyDj_m0nmDK9hdOrlavdWSMwp_59tTE_HKVjKGnI_RXWg8rqADLZb8jcUO36GoSTvhLyD7eAJb6XZPhWG8b9VR0hy2J00UumMRrI74froaQdL5yCLipd0zN2E8xif1P-ibhMk-yFqiUYGTAlWzWWkExYG2jbFICAW1OMSDUA0Y5io91U"
+              alt="Gibson Les Paul Custom — main view"
+              class="w-full h-full object-cover"
+            />
+            <!-- Subtle gradient vignette -->
+            <div class="absolute inset-0 pointer-events-none"
+                 style="background: radial-gradient(ellipse at center, transparent 50%, rgba(18,20,20,0.35) 100%);"
+                 aria-hidden="true"></div>
+          </div>
+
+          <!-- Thumbnail strip -->
+          <div class="grid grid-cols-4 gap-3">
+
+            <button
+              class="thumbnail-btn border-2 border-amber-accent aspect-square bg-surface-container-low overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
+              onclick="swapImage('https://lh3.googleusercontent.com/aida/AP1WRLuszqIn9hcug6O4Xwmqpp8SyRwt4V_gJz5xCOhBr0wMCPe6OFn33SgkeF9BYIljFid3goXcoI3CyDj_m0nmDK9hdOrlavdWSMwp_59tTE_HKVjKGnI_RXWg8rqADLZb8jcUO36GoSTvhLyD7eAJb6XZPhWG8b9VR0hy2J00UumMRrI74froaQdL5yCLipd0zN2E8xif1P-ibhMk-yFqiUYGTAlWzWWkExYG2jbFICAW1OMSDUA0Y5io91U', this)"
+              aria-label="View image 1">
+              <img
+                src="https://lh3.googleusercontent.com/aida/AP1WRLuszqIn9hcug6O4Xwmqpp8SyRwt4V_gJz5xCOhBr0wMCPe6OFn33SgkeF9BYIljFid3goXcoI3CyDj_m0nmDK9hdOrlavdWSMwp_59tTE_HKVjKGnI_RXWg8rqADLZb8jcUO36GoSTvhLyD7eAJb6XZPhWG8b9VR0hy2J00UumMRrI74froaQdL5yCLipd0zN2E8xif1P-ibhMk-yFqiUYGTAlWzWWkExYG2jbFICAW1OMSDUA0Y5io91U"
+                alt="Thumbnail 1"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+              />
+            </button>
+
+            <button
+              class="thumbnail-btn border-2 border-transparent aspect-square bg-surface-container-low overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
+              onclick="swapImage('https://lh3.googleusercontent.com/aida-public/AB6AXuDSiqVOdrPaOJX7m6GxT0p2fTJEVDv4eJEf0tgmY2FOcqjavkQxo5J9v9QA832ci-WlGBND5QoOw1kLC2pPOmZ977KwPDcehNR56uM-RtVtxKac_RR7tOZHXuBhib47ri2Rf3NP0bwDdmL2V7jdHjhIur2GZuWs01CnXnYuV-nOJZnnrKkYfXgwZXDwgQYXrEwCOem59ldmdA6gCgpdYtNZMZZsrd2dCQ1eQFt_Brft-ol0sdKvIcYrsAFZ4DJ0A0xxlXFT1uXOg5U', this)"
+              aria-label="View image 2">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSiqVOdrPaOJX7m6GxT0p2fTJEVDv4eJEf0tgmY2FOcqjavkQxo5J9v9QA832ci-WlGBND5QoOw1kLC2pPOmZ977KwPDcehNR56uM-RtVtxKac_RR7tOZHXuBhib47ri2Rf3NP0bwDdmL2V7jdHjhIur2GZuWs01CnXnYuV-nOJZnnrKkYfXgwZXDwgQYXrEwCOem59ldmdA6gCgpdYtNZMZZsrd2dCQ1eQFt_Brft-ol0sdKvIcYrsAFZ4DJ0A0xxlXFT1uXOg5U"
+                alt="Thumbnail 2"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+              />
+            </button>
+
+            <button
+              class="thumbnail-btn border-2 border-transparent aspect-square bg-surface-container-low overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
+              onclick="swapImage('https://lh3.googleusercontent.com/aida-public/AB6AXuCvqSipjn4qJKlCl47LzP8-EbYtkODFcCjagw4VZz_mzK4FEhRsfpI-z0WA1iHaWnBaQQcbD_hZQb_w45SM0eong1xyjlmYHijsaKqKEfQAZJJg4RXocUbpClHBaBydJeSezAW4ogplcpyldkm4U7V056ONmdPx8DNwQdMwVtEpoJSVxjf6KDDnQ20jrYhrv624hbmb4_e0u1eLkAUjQYNBsj3C_wwLAwN79guUivBr1zp9nj0Eiyh46DDI-B2Ami9XyXFeWW64AnI', this)"
+              aria-label="View image 3">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvqSipjn4qJKlCl47LzP8-EbYtkODFcCjagw4VZz_mzK4FEhRsfpI-z0WA1iHaWnBaQQcbD_hZQb_w45SM0eong1xyjlmYHijsaKqKEfQAZJJg4RXocUbpClHBaBydJeSezAW4ogplcpyldkm4U7V056ONmdPx8DNwQdMwVtEpoJSVxjf6KDDnQ20jrYhrv624hbmb4_e0u1eLkAUjQYNBsj3C_wwLAwN79guUivBr1zp9nj0Eiyh46DDI-B2Ami9XyXFeWW64AnI"
+                alt="Thumbnail 3"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+              />
+            </button>
+
+            <button
+              class="thumbnail-btn border-2 border-transparent aspect-square bg-surface-container-low overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
+              onclick="swapImage('https://lh3.googleusercontent.com/aida-public/AB6AXuAtDNXKnU5qXK-Zx-mb1KpacuztGIn41eubBS4ZxsJxFRwmQhAlEH2hgoY2luojAY6-bgbpTvijW4WGnMcd_3qsxy2XAQtIYS0wXPoCD9x5rK3woJXZeXt3oilf0S3IFBuZJc8sqP7ARxH_nQRO_pHnblF41qtm9jrtL7cXFEatH4F-CGPP9b5JXCJcctAn4lQgUFf8gx1tLiNn4J0wEfB__GER-dVCzL626V4OIDwk5YK570Fzd97oi-QXPLa3Y1jdcGPEIzP4lAo', this)"
+              aria-label="View image 4">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtDNXKnU5qXK-Zx-mb1KpacuztGIn41eubBS4ZxsJxFRwmQhAlEH2hgoY2luojAY6-bgbpTvijW4WGnMcd_3qsxy2XAQtIYS0wXPoCD9x5rK3woJXZeXt3oilf0S3IFBuZJc8sqP7ARxH_nQRO_pHnblF41qtm9jrtL7cXFEatH4F-CGPP9b5JXCJcctAn4lQgUFf8gx1tLiNn4J0wEfB__GER-dVCzL626V4OIDwk5YK570Fzd97oi-QXPLa3Y1jdcGPEIzP4lAo"
+                alt="Thumbnail 4"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+              />
+            </button>
+
+          </div>
+        </div><!-- end left -->
+
+        <!-- ── RIGHT: Product Info (lg:col-span-4) ── -->
+        <div class="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-6">
+
+          <!-- Badges -->
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="border border-outline text-on-surface-variant px-3 py-1 font-label-caps text-label-caps">
+              ELECTRIC
+            </span>
+            <span class="border border-amber-accent text-amber-accent px-3 py-1 font-label-caps text-label-caps">
+              In Stock
+            </span>
+          </div>
+
+          <!-- Product name -->
+          <h1 class="font-display text-[28px] md:text-[40px] leading-[1.15] text-on-surface tracking-tight">
+            Gibson Les Paul Custom
+          </h1>
+
+          <!-- Rating -->
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-0.5" aria-label="Rating: 5 out of 5 stars">
+              <span class="material-symbols-outlined filled text-amber-accent text-[20px]" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20;">star</span>
+              <span class="material-symbols-outlined filled text-amber-accent text-[20px]" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20;">star</span>
+              <span class="material-symbols-outlined filled text-amber-accent text-[20px]" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20;">star</span>
+              <span class="material-symbols-outlined filled text-amber-accent text-[20px]" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20;">star</span>
+              <span class="material-symbols-outlined filled text-amber-accent text-[20px]" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20;">star</span>
+            </div>
+            <span class="font-sans text-body-md text-on-surface-variant">(24 Reviews)</span>
+          </div>
+
+          <!-- Price -->
+          <p class="font-sans font-semibold text-[32px] md:text-[40px] text-amber-accent leading-none">
+            $4,999.00
+          </p>
+
+          <!-- Description -->
+          <p class="font-sans text-body-md text-on-surface-variant leading-relaxed">
+            The Gibson Les Paul Custom is the pinnacle of American guitar craftsmanship — a prestige instrument favored by legends across every genre. Its bound ebony fingerboard, gold hardware, and multi-ply binding speak to an uncompromising standard that has endured since 1954.
+          </p>
+
+          <!-- Spec badges -->
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 border border-outline-variant font-label-caps text-label-caps text-on-surface-variant">EBONY FINISH</span>
+            <span class="px-3 py-1.5 border border-outline-variant font-label-caps text-label-caps text-on-surface-variant">GOLD HARDWARE</span>
+            <span class="px-3 py-1.5 border border-outline-variant font-label-caps text-label-caps text-on-surface-variant">MAHOGANY BODY</span>
+            <span class="px-3 py-1.5 border border-outline-variant font-label-caps text-label-caps text-on-surface-variant">HUMBUCKER</span>
+          </div>
+
+          <!-- Quantity selector -->
+          <div class="flex flex-col gap-2">
+            <span class="font-label-caps text-label-caps text-on-surface-variant">QUANTITY</span>
+            <div class="flex items-center gap-0">
+              <button id="qty-minus" class="qty-btn" aria-label="Decrease quantity">
+                <span class="material-symbols-outlined text-[18px]">remove</span>
+              </button>
+              <div class="w-14 h-12 border-t border-b border-outline-variant flex items-center justify-center">
+                <span id="qty-display" class="font-sans font-semibold text-[16px] text-on-surface">1</span>
+              </div>
+              <button id="qty-plus" class="qty-btn" aria-label="Increase quantity">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-col gap-3">
+            <button class="btn-amber w-full min-h-[52px] font-label-caps text-label-caps flex items-center justify-center gap-2 uppercase tracking-widest">
+              <span class="material-symbols-outlined text-[18px]">shopping_cart</span>
+              ADD TO CART
+            </button>
+            <button class="btn-outline w-full min-h-[52px] font-label-caps text-label-caps flex items-center justify-center gap-2 uppercase tracking-widest">
+              <span class="material-symbols-outlined text-[18px]">mail</span>
+              REQUEST CONSULTATION
+            </button>
+          </div>
+
+          <!-- Trust signals -->
+          <div class="flex items-center gap-5 flex-wrap pt-2 border-t border-outline-variant/30">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">local_shipping</span>
+              <span class="font-label-caps text-label-caps text-on-surface-variant">Free Shipping</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">undo</span>
+              <span class="font-label-caps text-label-caps text-on-surface-variant">30-Day Return</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">verified</span>
+              <span class="font-label-caps text-label-caps text-on-surface-variant">Authentic Guarantee</span>
+            </div>
+          </div>
+
+        </div><!-- end right -->
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         TABS SECTION
+    ════════════════════════════════════════════ -->
+    <section class="px-5 md:px-16 max-w-[1440px] mx-auto mt-16 mb-20">
+
+      <!-- Tab bar -->
+      <div class="flex border-b border-outline-variant/40 overflow-x-auto" role="tablist">
+        <button
+          class="tab-btn tab-active font-label-caps text-label-caps px-6 py-4 min-h-[48px] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
+          data-tab="tab-detail"
+          role="tab" aria-selected="true" aria-controls="tab-detail">
+          Detail
+        </button>
+        <button
+          class="tab-btn font-label-caps text-label-caps text-on-surface-variant px-6 py-4 min-h-[48px] whitespace-nowrap hover:text-on-surface transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
+          data-tab="tab-specs"
+          role="tab" aria-selected="false" aria-controls="tab-specs">
+          Specifications
+        </button>
+        <button
+          class="tab-btn font-label-caps text-label-caps text-on-surface-variant px-6 py-4 min-h-[48px] whitespace-nowrap hover:text-on-surface transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-accent"
+          data-tab="tab-reviews"
+          role="tab" aria-selected="false" aria-controls="tab-reviews">
+          Reviews
+        </button>
+      </div>
+
+      <!-- Tab: Detail -->
+      <div id="tab-detail" class="tab-content active pt-10" role="tabpanel">
+        <div class="max-w-3xl">
+          <p class="font-sans text-body-lg text-on-surface-variant leading-relaxed mb-6">
+            Since its introduction in 1954, the Les Paul Custom has earned its nickname "Black Beauty" not merely for its finish but for the totality of its presence. Crafted at Gibson's Nashville facility with the same uncompromising attention to detail that defines every instrument in the Custom Shop tradition, this guitar represents the apex of what a solid-body electric can be.
+          </p>
+          <p class="font-sans text-body-lg text-on-surface-variant leading-relaxed">
+            The Burstbucker Pro humbuckers deliver that unmistakable Gibson voice — warm, articulate, and with a sustain that rivals instruments costing far more. Whether driven clean through a vintage-voiced amp or pushed into territory that made classic rock iconic, the Les Paul Custom responds with a musicality that inspires players at every level to reach for something more.
+          </p>
+        </div>
+
+        <!-- Editorial image -->
+        <div class="mt-10 w-full overflow-hidden">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSiqVOdrPaOJX7m6GxT0p2fTJEVDv4eJEf0tgmY2FOcqjavkQxo5J9v9QA832ci-WlGBND5QoOw1kLC2pPOmZ977KwPDcehNR56uM-RtVtxKac_RR7tOZHXuBhib47ri2Rf3NP0bwDdmL2V7jdHjhIur2GZuWs01CnXnYuV-nOJZnnrKkYfXgwZXDwgQYXrEwCOem59ldmdA6gCgpdYtNZMZZsrd2dCQ1eQFt_Brft-ol0sdKvIcYrsAFZ4DJ0A0xxlXFT1uXOg5U"
+            alt="Gibson Les Paul Custom — detail view"
+            class="w-full object-cover max-h-[500px]"
+            style="object-position: center 30%;"
+          />
+        </div>
+      </div>
+
+      <!-- Tab: Specifications -->
+      <div id="tab-specs" class="tab-content pt-10" role="tabpanel">
+        <div class="max-w-2xl">
+          <table class="w-full border-collapse">
+            <tbody>
+              <tr class="spec-row">
+                <td class="font-label-caps text-label-caps text-on-surface-variant py-4 px-4 w-1/2">Body</td>
+                <td class="font-sans text-body-md text-on-surface py-4 px-4">Mahogany with Maple Top</td>
+              </tr>
+              <tr class="spec-row">
+                <td class="font-label-caps text-label-caps text-on-surface-variant py-4 px-4">Neck</td>
+                <td class="font-sans text-body-md text-on-surface py-4 px-4">Mahogany, Rounded C Profile</td>
+              </tr>
+              <tr class="spec-row">
+                <td class="font-label-caps text-label-caps text-on-surface-variant py-4 px-4">Fingerboard</td>
+                <td class="font-sans text-body-md text-on-surface py-4 px-4">Ebony, 12" Radius</td>
+              </tr>
+              <tr class="spec-row">
+                <td class="font-label-caps text-label-caps text-on-surface-variant py-4 px-4">Frets</td>
+                <td class="font-sans text-body-md text-on-surface py-4 px-4">22 Medium Jumbo</td>
+              </tr>
+              <tr class="spec-row">
+                <td class="font-label-caps text-label-caps text-on-surface-variant py-4 px-4">Pickups</td>
+                <td class="font-sans text-body-md text-on-surface py-4 px-4">2x Gibson Burstbucker Pro</td>
+              </tr>
+              <tr class="spec-row">
+                <td class="font-label-caps text-label-caps text-on-surface-variant py-4 px-4">Controls</td>
+                <td class="font-sans text-body-md text-on-surface py-4 px-4">2 Volume, 2 Tone, 3-Way Toggle</td>
+              </tr>
+              <tr class="spec-row">
+                <td class="font-label-caps text-label-caps text-on-surface-variant py-4 px-4">Bridge</td>
+                <td class="font-sans text-body-md text-on-surface py-4 px-4">Nashville Tune-O-Matic</td>
+              </tr>
+              <tr class="spec-row">
+                <td class="font-label-caps text-label-caps text-on-surface-variant py-4 px-4">Hardware</td>
+                <td class="font-sans text-body-md text-on-surface py-4 px-4">Gold</td>
+              </tr>
+              <tr class="spec-row">
+                <td class="font-label-caps text-label-caps text-on-surface-variant py-4 px-4">Weight</td>
+                <td class="font-sans text-body-md text-on-surface py-4 px-4">4.5 kg</td>
+              </tr>
+              <tr class="spec-row">
+                <td class="font-label-caps text-label-caps text-on-surface-variant py-4 px-4">Country of Origin</td>
+                <td class="font-sans text-body-md text-on-surface py-4 px-4">USA</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab: Reviews -->
+      <div id="tab-reviews" class="tab-content pt-10" role="tabpanel">
+        <div class="flex flex-col gap-6 max-w-2xl">
+
+          <!-- Review 1 -->
+          <div class="bg-surface-container-low p-6 border-l-2 border-amber-accent">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <p class="font-sans font-semibold text-[15px] text-on-surface">Marcus T.</p>
+                <div class="flex items-center gap-0.5 mt-1" aria-label="Rating: 5 stars">
+                  <span class="material-symbols-outlined text-amber-accent text-[16px]" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20;">star</span>
+                  <span class="material-symbols-outlined text-amber-accent text-[16px]" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20;">star</span>
+                  <span class="material-symbols-outlined text-amber-accent text-[16px]" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20;">star</span>
+                  <span class="material-symbols-outlined text-amber-accent text-[16px]" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20;">star</span>
+                  <span class="material-symbols-outlined text-amber-accent text-[16px]" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20;">star</span>
+                </div>
+              </div>
+              <span class="font-label-caps text-label-caps text-on-surface-variant">Verified Purchase</span>
+            </div>
+            <p class="font-sans text-body-md text-on-surface-variant leading-relaxed italic">
+              "The finest Les Paul I've ever played. The neck profile is absolutely perfect, and the ebony fingerboard gives a response like nothing else."
+            </p>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="bg-surface-container-low p-6 border-l-2 border-outline-variant">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <p class="font-sans font-semibold text-[15px] text-on-surface">Sarah K.</p>
+                <div class="flex items-center gap-0.5 mt-1" aria-label="Rating: 4.5 stars">
+                  <span class="material-symbols-outlined text-amber-accent text-[16px]" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20;">star</span>
+                  <span class="material-symbols-outlined text-amber-accent text-[16px]" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20;">star</span>
+                  <span class="material-symbols-outlined text-amber-accent text-[16px]" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20;">star</span>
+                  <span class="material-symbols-outlined text-amber-accent text-[16px]" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20;">star</span>
+                  <span class="material-symbols-outlined text-amber-accent text-[16px]" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20;">star_half</span>
+                </div>
+              </div>
+              <span class="font-label-caps text-label-caps text-on-surface-variant">Verified Purchase</span>
+            </div>
+            <p class="font-sans text-body-md text-on-surface-variant leading-relaxed italic">
+              "Absolutely stunning instrument. The gold hardware catches the light beautifully and the sustain is incredible. Worth every penny."
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         RELATED PRODUCTS
+    ════════════════════════════════════════════ -->
+    <section class="px-5 md:px-16 max-w-[1440px] mx-auto pb-24">
+      <div class="mb-10">
+        <h3 class="font-display text-[28px] md:text-[36px] text-on-surface leading-tight">You May Also Like</h3>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-8">
+
+        <!-- Related 1 -->
+        <div class="related-card group flex flex-col pt-3">
+          <div class="overflow-hidden bg-surface-container-lowest mb-4" style="aspect-ratio: 3/4;">
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBO-SXdK0yZ44CI03K07cnxKadL_09Hpl5BR1_pJ8zUE0-JT_mo9VAzC3SPqNjCCKMOz3mo9eW9pNbrNmIhrPlzOVDm-QKdjojsRpAIGj5-C6i0BUNazwSxE2PE4XDHhqRX8x_qSGL0W-mT_dI7g744AXJdqddQNowrk1NqTFY1RGhYL-nMxjWQ3Q3u6K2MSeCYGfW0pAsSFsTQbwHsQLHLcCi_ow53tkgCGKtpONmXU4Lavfys-YjpI2dzLvBDqTaqI1CLpcGn-pk"
+              alt="Midnight Stealth Custom"
+              class="card-img w-full h-full object-cover"
+            />
+          </div>
+          <p class="font-label-caps text-[10px] text-amber-accent tracking-[0.1em] mb-1">ELECTRIC</p>
+          <h4 class="font-sans font-semibold text-[13px] md:text-[15px] text-on-surface leading-tight group-hover:text-primary transition-colors mb-2">Midnight Stealth Custom</h4>
+          <p class="font-sans font-semibold text-[16px] md:text-[18px] text-amber-accent mb-3">$4,100</p>
+          <a href="guitars.html" class="btn-outline font-label-caps text-label-caps h-11 flex items-center justify-center uppercase tracking-widest mt-auto">VIEW</a>
+        </div>
+
+        <!-- Related 2 -->
+        <div class="related-card group flex flex-col pt-3">
+          <div class="overflow-hidden bg-surface-container-lowest mb-4" style="aspect-ratio: 3/4;">
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdL6hTT2_wKFSGG8CTifea42B2tCsCFjastQyJoO_LVDdaw871T0jBvpuzXaESMAQu7fFz25Ezy38ZP5KeqKGxBUiXNaU5DJTJCnO8dJqsWsDIXAmusBUzH4CePtp9iL6dmpuMyM0fHhh33KWP8JWDqakQxsDIBd-mQcyQMrClkpvCLqxhmbEwUmClL3d2B0v7-cMZcEBFwmflRos9ToMex8RTqh1OWhx0qAtrsvSU-xa2gDfPupHeeR_z_tqlz1gEJqF2LDm0U0I"
+              alt="Standard SC '59 Heritage"
+              class="card-img w-full h-full object-cover"
+            />
+          </div>
+          <p class="font-label-caps text-[10px] text-amber-accent tracking-[0.1em] mb-1">ELECTRIC</p>
+          <h4 class="font-sans font-semibold text-[13px] md:text-[15px] text-on-surface leading-tight group-hover:text-primary transition-colors mb-2">Standard SC '59 Heritage</h4>
+          <p class="font-sans font-semibold text-[16px] md:text-[18px] text-amber-accent mb-3">$3,499</p>
+          <a href="guitars.html" class="btn-outline font-label-caps text-label-caps h-11 flex items-center justify-center uppercase tracking-widest mt-auto">VIEW</a>
+        </div>
+
+        <!-- Related 3 -->
+        <div class="related-card group flex flex-col pt-3">
+          <div class="overflow-hidden bg-surface-container-lowest mb-4" style="aspect-ratio: 3/4;">
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi8CkDMVIhxMc21QAlyZ2etU08DPHMcbduR6f-fyARYAxcqn180tLnGO72Xkff4k2QDwxr3nUu1BUMPVAZ7ZiRp9RrCjhzxcsppnatrcPWwYXLNsSJEdpF2wYvzHY-lIDwof6jBuVoFpeo8Xctwf5NsP9Pm3YJF1pySE3_iTWkCALlVGe6xq4kAh9bZ6hVqmsQnBkqPs_M04KXFf4UNBluJEApoi2ZW-V_vr6okwL7_KJimTMt7GIhgfngt0tXrV8OiML4RKrzCVM"
+              alt="Exotic Maple Private Stock"
+              class="card-img w-full h-full object-cover"
+            />
+          </div>
+          <p class="font-label-caps text-[10px] text-amber-accent tracking-[0.1em] mb-1">CUSTOM SHOP</p>
+          <h4 class="font-sans font-semibold text-[13px] md:text-[15px] text-on-surface leading-tight group-hover:text-primary transition-colors mb-2">Exotic Maple Private Stock</h4>
+          <p class="font-sans font-semibold text-[16px] md:text-[18px] text-amber-accent mb-3">$8,999</p>
+          <a href="guitars.html" class="btn-outline font-label-caps text-label-caps h-11 flex items-center justify-center uppercase tracking-widest mt-auto">VIEW</a>
+        </div>
+
+        <!-- Related 4 -->
+        <div class="related-card group flex flex-col pt-3">
+          <div class="overflow-hidden bg-surface-container-lowest mb-4" style="aspect-ratio: 3/4;">
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6DnrjugnPKkZYe6lX6OELK0ehOW0aoVWrCbRTW9balSOMALEQWT1ZYzc8XM9NKTICtkL0NEp-g7Nb4GjICCqg98B0GXgW0k-hUP__L6vEccAtZf6CeHtgtFeF4nnqIeQC01HNBwVxJMxs5Hv6giCJh7fuDvZLNhEiIFNkB_lSlvTrjXr1XTXRaGbanLuDLOjwEO8Lp3LJHfLc4xX7CfonnN4v0-GSmK1Q108w2hyxMux4G5e9E-ua3bP7vH9Kn6v90jivLY_PNMQ"
+              alt="V-Type Relic '62"
+              class="card-img w-full h-full object-cover"
+            />
+          </div>
+          <p class="font-label-caps text-[10px] text-amber-accent tracking-[0.1em] mb-1">ELECTRIC</p>
+          <h4 class="font-sans font-semibold text-[13px] md:text-[15px] text-on-surface leading-tight group-hover:text-primary transition-colors mb-2">V-Type Relic '62</h4>
+          <p class="font-sans font-semibold text-[16px] md:text-[18px] text-amber-accent mb-3">$3,800</p>
+          <a href="guitars.html" class="btn-outline font-label-caps text-label-caps h-11 flex items-center justify-center uppercase tracking-widest mt-auto">VIEW</a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════ -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant/10 py-12 md:py-16">
+    <div class="px-5 md:px-16 max-w-[1440px] mx-auto">
+      <div class="flex flex-col md:flex-row md:justify-between gap-10">
+        <div class="flex flex-col gap-3">
+          <h2 class="font-display text-[22px] text-primary">Deo's Catalog</h2>
+          <p class="font-sans text-body-md text-on-surface-variant max-w-[220px] leading-relaxed">
+            Premium instruments curated for the discerning musician.
+          </p>
+        </div>
+        <div class="flex flex-col gap-4">
+          <h4 class="font-label-caps text-label-caps text-primary">KONTAK</h4>
+          <div class="flex flex-col gap-3">
+            <a href="https://wa.me/6281234567890" target="_blank"
+               class="flex items-center gap-3 text-on-surface-variant hover:text-amber-accent transition-colors min-h-[40px]">
+              <span class="material-symbols-outlined text-[18px] text-amber-accent">chat</span>
+              <span class="font-sans text-body-md">+62 812-3456-7890</span>
+            </a>
+            <div class="flex items-start gap-3 text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px] text-amber-accent mt-0.5">location_on</span>
+              <span class="font-sans text-body-md leading-snug">Jl. Sudirman No. 123<br>Jakarta Selatan, 12190</span>
+            </div>
+            <a href="https://instagram.com/deoscatalog" target="_blank"
+               class="flex items-center gap-3 text-on-surface-variant hover:text-amber-accent transition-colors min-h-[40px]">
+              <span class="material-symbols-outlined text-[18px] text-amber-accent">photo_camera</span>
+              <span class="font-sans text-body-md">@deoscatalog</span>
+            </a>
+            <a href="mailto:deozulhasi00@gmail.com"
+               class="flex items-center gap-3 text-on-surface-variant hover:text-amber-accent transition-colors min-h-[40px]">
+              <span class="material-symbols-outlined text-[18px] text-amber-accent">mail</span>
+              <span class="font-sans text-body-md">deozulhasi00@gmail.com</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-10 pt-6 border-t border-outline-variant/10 text-center">
+        <p class="font-label-caps text-[10px] text-on-surface-variant/40 uppercase tracking-widest">
+          © 2024 Deo's Catalog. Instruments for the Discerning Musician.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════════
+       SCRIPTS
+  ════════════════════════════════════════════ -->
+  <script>
+    // ── Mobile menu overlay ──
+    const hamburgerBtn   = document.getElementById('hamburger-btn');
+    const mobileOverlay  = document.getElementById('mobile-menu-overlay');
+    const mobileCloseBtn = document.getElementById('mobile-close-btn');
+
+    function openMobileMenu() {
+      mobileOverlay.classList.add('open');
+      mobileOverlay.setAttribute('aria-hidden', 'false');
+      hamburgerBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMobileMenu() {
+      mobileOverlay.classList.remove('open');
+      mobileOverlay.setAttribute('aria-hidden', 'true');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburgerBtn.addEventListener('click', openMobileMenu);
+    mobileCloseBtn.addEventListener('click', closeMobileMenu);
+    mobileOverlay.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // ── Navbar bg on scroll ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.style.backgroundColor = window.scrollY > 50
+        ? 'rgba(18,20,20,0.97)'
+        : '';
+    }, { passive: true });
+
+    // ── Image gallery swap ──
+    function swapImage(url, btn) {
+      const main = document.getElementById('main-product-image');
+      main.style.opacity = '0';
+      setTimeout(() => {
+        main.src = url;
+        main.style.opacity = '1';
+      }, 200);
+      // Update active thumbnail border
+      document.querySelectorAll('.thumbnail-btn').forEach(b => {
+        b.classList.remove('border-amber-accent');
+        b.classList.add('border-transparent');
+      });
+      btn.classList.add('border-amber-accent');
+      btn.classList.remove('border-transparent');
+    }
+
+    // ── Tabs ──
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('tab-active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ── Quantity ──
+    let qty = 1;
+    document.getElementById('qty-plus').addEventListener('click', () => {
+      qty++;
+      document.getElementById('qty-display').textContent = qty;
+    });
+    document.getElementById('qty-minus').addEventListener('click', () => {
+      if (qty > 1) {
+        qty--;
+        document.getElementById('qty-display').textContent = qty;
+      }
+    });
+  </script>
+</body>
+</html>

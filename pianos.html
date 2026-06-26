@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piano &amp; Keys | Deo's Catalog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface":                   "#121414",
+            "surface-dim":               "#121414",
+            "surface-bright":            "#383939",
+            "surface-container-lowest":  "#0d0e0f",
+            "surface-container-low":     "#1b1c1c",
+            "surface-container":         "#1f2020",
+            "surface-container-high":    "#292a2a",
+            "surface-container-highest": "#343535",
+            "on-surface":                "#e3e2e2",
+            "on-surface-variant":        "#c4c7c7",
+            "inverse-surface":           "#e3e2e2",
+            "inverse-on-surface":        "#2f3031",
+            "outline":                   "#8e9192",
+            "outline-variant":           "#444748",
+            "surface-tint":              "#c8c6c5",
+            "primary":                   "#c8c6c5",
+            "on-primary":                "#313030",
+            "primary-container":         "#1a1a1a",
+            "on-primary-container":      "#848282",
+            "inverse-primary":           "#5f5e5e",
+            "secondary":                 "#ffb687",
+            "on-secondary":              "#512400",
+            "secondary-container":       "#733600",
+            "on-secondary-container":    "#f8a065",
+            "tertiary":                  "#c8c6c5",
+            "background":                "#121414",
+            "on-background":             "#e3e2e2",
+            "surface-variant":           "#343535",
+            "accent-amber":              "#C87941",
+          },
+          fontFamily: {
+            "display":    ["Libre Caslon Text", "serif"],
+            "sans":       ["Hanken Grotesk", "sans-serif"],
+            "label-caps": ["Hanken Grotesk", "sans-serif"],
+          },
+          fontSize: {
+            "label-caps":     ["12px", { lineHeight: "1.0",  letterSpacing: "0.1em",   fontWeight: "700" }],
+            "price-display":  ["24px", { lineHeight: "1.0",                            fontWeight: "600" }],
+            "headline-md":    ["32px", { lineHeight: "1.3",                            fontWeight: "400" }],
+            "headline-lg":    ["48px", { lineHeight: "1.2",                            fontWeight: "400" }],
+            "body-md":        ["16px", { lineHeight: "1.6",                            fontWeight: "400" }],
+            "body-lg":        ["18px", { lineHeight: "1.6",                            fontWeight: "400" }],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ── Noise / grain overlay ── */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.025;
+      z-index: 9998;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ── Ambient glow ── */
+    .ambient-glow {
+      box-shadow: 0 0 80px -10px rgba(200, 121, 65, 0.25),
+                  0 0 160px -30px rgba(200, 121, 65, 0.12);
+    }
+
+    /* ── CTA primary (amber solid) ── */
+    .btn-primary {
+      background-color: #C87941;
+      color: #000;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                  transform  0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-primary:hover  { box-shadow: 0 0 32px rgba(200, 121, 65, 0.60); transform: translateY(-2px); }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:focus-visible { outline: 2px solid #C87941; outline-offset: 3px; }
+
+    /* ── CTA outline amber ── */
+    .btn-outline-amber {
+      border: 1px solid #C87941;
+      color: #C87941;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-outline-amber:hover { background-color: #C87941; color: #000; }
+    .btn-outline-amber:focus-visible { outline: 2px solid #C87941; outline-offset: 3px; }
+
+    /* ── Product card hover ── */
+    .product-card {
+      border-top: 1px solid transparent;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .product-card:hover { background-color: #1E1E1E; border-top-color: #C87941; }
+
+    /* ── Filter pill ── */
+    .filter-pill {
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .filter-pill.active {
+      background-color: #C87941;
+      color: #000;
+      border-color: #C87941;
+    }
+
+    /* ── Mobile nav overlay ── */
+    #mobile-nav-overlay {
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #mobile-nav-overlay.open {
+      transform: translateX(0);
+    }
+
+    /* ── Filter bar — hide scrollbar ── */
+    .filter-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .filter-scroll::-webkit-scrollbar { display: none; }
+
+    /* ── Spec grid divider ── */
+    .spec-item {
+      border-top: 1px solid #444748;
+      padding-top: 16px;
+    }
+
+    /* ── Material Symbols normalise ── */
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── Custom scrollbar ── */
+    ::-webkit-scrollbar            { width: 6px; }
+    ::-webkit-scrollbar-track      { background: #0d0e0f; }
+    ::-webkit-scrollbar-thumb      { background: #343535; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover{ background: #444748; }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                  transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Image hover zoom ── */
+    .img-zoom {
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .img-zoom:hover { transform: scale(1.04); }
+  </style>
+</head>
+
+<body class="bg-background text-on-surface overflow-x-hidden selection:bg-secondary-container selection:text-on-secondary-container">
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════════ -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/20 transition-[background-color] duration-300">
+    <div class="flex items-center justify-between px-5 md:px-16 py-4 max-w-[1440px] mx-auto">
+
+      <!-- Logo -->
+      <a href="index.html" class="font-display text-[26px] md:text-[32px] leading-none text-primary tracking-tight">
+        Deo's Catalog
+      </a>
+
+      <!-- Desktop nav links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="guitars.html"     class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors min-h-[48px] inline-flex items-center">Guitars</a>
+        <a href="pianos.html"      class="font-label-caps text-label-caps text-accent-amber border-b border-accent-amber pb-0.5 min-h-[48px] inline-flex items-center">Piano &amp; Keys</a>
+        <a href="accessories.html" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors min-h-[48px] inline-flex items-center">Accessories</a>
+        <a href="#"                class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors min-h-[48px] inline-flex items-center">Custom Shop</a>
+      </div>
+
+      <!-- Icon strip -->
+      <div class="flex items-center">
+        <button class="w-12 h-12 inline-flex items-center justify-center text-primary hover:text-secondary transition-colors" aria-label="Search">
+          <span class="material-symbols-outlined text-[22px]">search</span>
+        </button>
+        <button class="w-12 h-12 inline-flex items-center justify-center text-primary hover:text-secondary transition-colors" aria-label="Cart">
+          <span class="material-symbols-outlined text-[22px]">shopping_cart</span>
+        </button>
+        <!-- Hamburger (mobile only) -->
+        <button id="hamburger-btn"
+                class="w-12 h-12 inline-flex items-center justify-center text-primary hover:text-secondary transition-colors md:hidden"
+                aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-overlay">
+          <span class="material-symbols-outlined text-[22px]" id="hamburger-icon">menu</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile full-screen overlay nav -->
+  <div id="mobile-nav-overlay"
+       class="fixed inset-0 z-[60] bg-surface-container-lowest flex flex-col md:hidden"
+       aria-hidden="true">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant/20">
+      <span class="font-display text-[26px] leading-none text-primary tracking-tight">Deo's Catalog</span>
+      <button id="close-nav-btn"
+              class="w-12 h-12 inline-flex items-center justify-center text-primary hover:text-secondary transition-colors"
+              aria-label="Close menu">
+        <span class="material-symbols-outlined text-[22px]">close</span>
+      </button>
+    </div>
+    <nav class="flex flex-col px-5 pt-6 gap-1">
+      <a href="guitars.html"     class="font-label-caps text-label-caps text-on-surface hover:text-accent-amber transition-colors py-4 border-b border-outline-variant/20 min-h-[48px] flex items-center">Guitars</a>
+      <a href="pianos.html"      class="font-label-caps text-label-caps text-accent-amber py-4 border-b border-outline-variant/20 min-h-[48px] flex items-center">Piano &amp; Keys</a>
+      <a href="accessories.html" class="font-label-caps text-label-caps text-on-surface hover:text-accent-amber transition-colors py-4 border-b border-outline-variant/20 min-h-[48px] flex items-center">Accessories</a>
+      <a href="#"                class="font-label-caps text-label-caps text-on-surface hover:text-accent-amber transition-colors py-4 min-h-[48px] flex items-center">Custom Shop</a>
+      <a href="index.html" class="font-label-caps text-label-caps text-on-surface hover:text-accent-amber transition-colors py-4 min-h-[48px] flex items-center">Custom Shop</a>
+    </nav>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       CATEGORY HERO
+  ════════════════════════════════════════════ -->
+  <section class="relative h-[60vh] md:h-[70vh] w-full overflow-hidden flex items-end">
+    <!-- Background image -->
+    <div class="absolute inset-0 z-0"
+         style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDTF6ZPWCaPjOb6U4wSE8i8anonFV_v5to6YWCSze08uMgSv2fjpBgLpRA5u1jWRVJ_2wXcWcTHm2WWy0fA6G9eSiC8FLWiMdWTtGsCCXYPaD4Ag9v_GDMKbMPMpLU3KdNEA99bFM4dWaQF-jpEIVw4P0ZFHMTij6d6rC5Y2OATH3vflIsDupRlcDWsNkUuCKcEPeW_0v5cuDzaJ6Jxjjp_e4ApoOEVFuYGdHxkV88rXyU5uvVY0uCeD415jepQ0IgMdQN5P10o9Xg');
+               background-size: cover;
+               background-position: center;">
+    </div>
+    <!-- Gradient overlay: from left -->
+    <div class="absolute inset-0 z-10"
+         style="background: linear-gradient(to right, #121414 0%, rgba(18,20,20,0.40) 55%, transparent 100%);"></div>
+    <!-- Bottom fade to background -->
+    <div class="absolute bottom-0 left-0 right-0 h-32 z-10"
+         style="background: linear-gradient(to bottom, transparent, #121414);"></div>
+
+    <!-- Hero content — bottom-left -->
+    <div class="relative z-20 px-5 md:px-16 pb-12 md:pb-16 max-w-[1440px] mx-auto w-full reveal">
+      <p class="font-label-caps text-label-caps text-accent-amber mb-3 tracking-[0.3em]">COLLECTION</p>
+      <h1 class="font-display text-[40px] md:text-[64px] leading-[1.1] tracking-[-0.02em] text-on-surface mb-4 max-w-[280px] md:max-w-[560px]">
+        Piano &amp; Keys
+      </h1>
+      <p class="font-sans text-body-md md:text-body-lg text-on-surface-variant max-w-[280px] md:max-w-[480px] leading-relaxed">
+        From the resonant depth of concert grands to the innovative versatility of stage-ready digitals.
+      </p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       FILTER BAR
+  ════════════════════════════════════════════ -->
+  <div class="sticky top-[72px] z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant/20">
+    <div class="filter-scroll overflow-x-auto px-5 md:px-16 max-w-[1440px] mx-auto">
+      <div class="flex items-center gap-3 py-4 w-max md:w-auto">
+        <button class="filter-pill active font-label-caps text-label-caps px-5 min-h-[40px] border border-accent-amber rounded-full whitespace-nowrap" data-filter="all">
+          All
+        </button>
+        <button class="filter-pill font-label-caps text-label-caps px-5 min-h-[40px] border border-outline-variant text-on-surface-variant rounded-full whitespace-nowrap hover:border-accent-amber hover:text-accent-amber" data-filter="grand-piano">
+          Grand Piano
+        </button>
+        <button class="filter-pill font-label-caps text-label-caps px-5 min-h-[40px] border border-outline-variant text-on-surface-variant rounded-full whitespace-nowrap hover:border-accent-amber hover:text-accent-amber" data-filter="upright">
+          Upright
+        </button>
+        <button class="filter-pill font-label-caps text-label-caps px-5 min-h-[40px] border border-outline-variant text-on-surface-variant rounded-full whitespace-nowrap hover:border-accent-amber hover:text-accent-amber" data-filter="digital">
+          Digital
+        </button>
+        <button class="filter-pill font-label-caps text-label-caps px-5 min-h-[40px] border border-outline-variant text-on-surface-variant rounded-full whitespace-nowrap hover:border-accent-amber hover:text-accent-amber" data-filter="stage-piano">
+          Stage Piano
+        </button>
+        <button class="filter-pill font-label-caps text-label-caps px-5 min-h-[40px] border border-outline-variant text-on-surface-variant rounded-full whitespace-nowrap hover:border-accent-amber hover:text-accent-amber" data-filter="synthesizer">
+          Synthesizer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       FEATURED PIECE — STEINWAY MODEL D
+  ════════════════════════════════════════════ -->
+  <section class="py-20 md:py-[120px] px-5 md:px-16 max-w-[1440px] mx-auto">
+
+    <!-- Mobile: stacked | Desktop: 2-col grid -->
+    <div class="flex flex-col md:grid md:grid-cols-2 md:gap-16 md:items-center">
+
+      <!-- Left: text content -->
+      <div class="reveal order-2 md:order-1 mt-10 md:mt-0">
+        <p class="font-label-caps text-label-caps text-accent-amber mb-4 tracking-[0.3em]">THE MASTERPIECE</p>
+        <h2 class="font-display text-[40px] md:text-headline-lg text-on-surface leading-[1.1] tracking-[-0.02em] mb-6">
+          Steinway Model D
+        </h2>
+        <p class="font-sans text-body-md md:text-body-lg text-on-surface-variant leading-relaxed mb-5">
+          The Model D Concert Grand — Steinway's ultimate expression of acoustic perfection. At 274 centimeters, it occupies every concert hall stage with an authority earned over more than a century of musical history.
+        </p>
+        <p class="font-sans text-body-md text-on-surface-variant leading-relaxed mb-10">
+          Every element — from the patent-protected Accelerated Action mechanism to the hand-lacquered polished ebony case — is crafted to extend the limits of human expression. The voice is vast, nuanced, and unmistakably Steinway.
+        </p>
+
+        <!-- Spec grid 2x2 -->
+        <div class="grid grid-cols-2 gap-x-8 gap-y-0 mb-10">
+          <div class="spec-item">
+            <p class="font-label-caps text-[10px] text-on-surface-variant mb-1">LENGTH</p>
+            <p class="font-sans font-semibold text-[16px] text-on-surface">274 cm</p>
+          </div>
+          <div class="spec-item">
+            <p class="font-label-caps text-[10px] text-on-surface-variant mb-1">WEIGHT</p>
+            <p class="font-sans font-semibold text-[16px] text-on-surface">480 kg</p>
+          </div>
+          <div class="spec-item mt-6">
+            <p class="font-label-caps text-[10px] text-on-surface-variant mb-1">ACTION</p>
+            <p class="font-sans font-semibold text-[16px] text-on-surface">Steinway Accelerated</p>
+          </div>
+          <div class="spec-item mt-6">
+            <p class="font-label-caps text-[10px] text-on-surface-variant mb-1">FINISH</p>
+            <p class="font-sans font-semibold text-[16px] text-on-surface">Polished Ebony</p>
+          </div>
+        </div>
+
+        <!-- Price + CTA -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+          <span class="font-sans font-semibold text-[32px] text-secondary">$180,000</span>
+          <button class="btn-primary font-label-caps text-label-caps px-8 min-h-[52px] uppercase">
+            REQUEST QUOTE
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: image with ambient glow -->
+      <div class="order-1 md:order-2 reveal">
+        <div class="relative overflow-hidden bg-surface-container-lowest">
+          <div class="absolute inset-0 ambient-glow pointer-events-none z-10 rounded-sm"></div>
+          <img
+            src="https://lh3.googleusercontent.com/aida/AP1WRLvpOb9zVRqUpo_9-Q4nWVET2c2ztlIufm721gXY8YjIqypeXlYh0vgKyAbAYrnODWhmc0JeL0ZsH-dNz2Qub8CaWA2m-MVmMJwOcIRyor9oCZ11r1xjbkP7su0V6H0J3stRkj-zypMDSGvTnsXtbvtvDgGIjeasOaiIE73NVaqQzbB0fLx1UkUM_kJfpbuaCi535w3lch1_7SsA8UmpMuzcp3goLVDSDyiadwB3S1E15Mx6H5ZqN5EYuU4"
+            alt="Steinway Model D Concert Grand Piano"
+            class="w-full h-full object-cover img-zoom"
+            style="aspect-ratio: 4/3;"
+          />
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       PRODUCT GRID — CURATED SELECTION
+  ════════════════════════════════════════════ -->
+  <section class="py-16 md:py-[100px] px-5 md:px-16 max-w-[1440px] mx-auto">
+
+    <!-- Section header -->
+    <div class="mb-10 md:mb-16 reveal">
+      <p class="font-label-caps text-label-caps text-secondary mb-2">CURATED SELECTION</p>
+      <h2 class="font-display text-[32px] md:text-headline-lg text-on-surface leading-[1.2]">The Collection</h2>
+    </div>
+
+    <!-- 1 col → 2 col → 3 col -->
+    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+
+      <!-- ── Yamaha C3X Grand ── -->
+      <div class="product-card group p-4 reveal" data-category="grand-piano">
+        <div class="aspect-square mb-5 overflow-hidden bg-surface-container-lowest">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-1EoDR7Dop6Vnd6LOWhRp5Np6FPHmrcQjdOc9fGtiyb-UMG4yDIIElcZwsTNgjBL6qEINn5Pz7zlEIaTUXcvh6bq2k51lWtPRNjh8-XUNfk0mb05tf5Bq2HhBssR4-HWBBtyyOnFuQY8g09MT044fRlmhINtOVgg8WazhcPxr0NeuctSEU5h6KhbwIQscfD3jcpRyy3iy3AdWUE0ZdGbLhYh_qI45B8i_k1MQDRQwm1dUkWhgrPHe13WT1zHEM5bmkTIBee5yJ9Q"
+            alt="Yamaha C3X Grand Piano"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <p class="font-label-caps text-[10px] text-accent-amber">GRAND PIANO</p>
+          </div>
+          <div>
+            <h3 class="font-sans font-semibold text-[18px] text-on-surface group-hover:text-primary transition-colors leading-tight mb-1">Yamaha C3X Grand</h3>
+            <span class="font-sans font-semibold text-price-display text-secondary">$29,999</span>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            <span class="px-2 py-1 border border-outline-variant font-label-caps text-[10px] text-on-surface-variant">GRAND</span>
+            <span class="px-2 py-1 border border-outline-variant font-label-caps text-[10px] text-on-surface-variant">186 CM</span>
+          </div>
+          <p class="font-sans text-body-md text-on-surface-variant line-clamp-2">
+            A mid-size grand that delivers the rich, resonant tone and responsive touch synonymous with the Yamaha concert tradition.
+          </p>
+          <button class="btn-primary font-label-caps text-label-caps py-3 min-h-[48px] w-full mt-1 uppercase">
+            REQUEST QUOTE
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Roland FP-90X ── -->
+      <div class="product-card group p-4 reveal" data-category="digital" style="transition-delay: 0.08s;">
+        <div class="aspect-square mb-5 overflow-hidden bg-surface-container-lowest">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_xQiHwDYjbg2aKuN-0kcCsW0_e8RxOlvxL605htyZ13GsDhq0krYIuewCVjsd2O0Nu7vMCGpkD_FDwR8M7MhBkP5M2NX6mOc2kAsroNau0kEaPcl-7NYbt-uG5ju1ue1A8YkdGMrJcArfO5N6ztNueM64H5W1RK4-4hVok9goYkme78uuEUSPUM6Ky2lORuFj5G41JuieakNcVXPyTZXwED2oOJvFmf2Ne5Jn36_44h7THrmgYUFyzcJZ1ACF47inTvqcd8JmoxA"
+            alt="Roland FP-90X Digital Piano"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+        <div class="flex flex-col gap-3">
+          <p class="font-label-caps text-[10px] text-accent-amber">DIGITAL</p>
+          <div>
+            <h3 class="font-sans font-semibold text-[18px] text-on-surface group-hover:text-primary transition-colors leading-tight mb-1">Roland FP-90X</h3>
+            <span class="font-sans font-semibold text-price-display text-secondary">$2,199</span>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            <span class="px-2 py-1 border border-outline-variant font-label-caps text-[10px] text-on-surface-variant">DIGITAL</span>
+            <span class="px-2 py-1 border border-outline-variant font-label-caps text-[10px] text-on-surface-variant">PHA-50</span>
+          </div>
+          <p class="font-sans text-body-md text-on-surface-variant line-clamp-2">
+            Roland's flagship portable piano featuring the acclaimed PHA-50 wooden action with escapement for an unrivaled acoustic feel.
+          </p>
+          <button class="btn-outline-amber font-label-caps text-label-caps py-3 min-h-[48px] w-full mt-1 uppercase">
+            VIEW DETAILS
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Kawai ES920 ── -->
+      <div class="product-card group p-4 reveal" data-category="digital" style="transition-delay: 0.16s;">
+        <div class="aspect-square mb-5 overflow-hidden bg-surface-container-lowest">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj6VahoOyVD_OE9NqymYG4B5Qscw1su2DTDw8-DOqftSCZf7XH3tZNyFP9HTKiy9S0saF-D8VBmwFmE4gMMjpHxplYA-51YkLqvir9bEFDKQ0KT003CDsSMMc_8S-Syk3ySd-0CJey-EqFuYj77fRmpqUQuFlFYqduZMmDVjcg6j9G54qytWmAKHQiy_e9zdUHMX1dzntbCXUNZ6etL9pQKoZCrbr6W5uiEcaVgCh5kP8LV-TpSCM0fuWkmDdCje2Ud-oIb_v7yVw"
+            alt="Kawai ES920 Digital Piano"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+        <div class="flex flex-col gap-3">
+          <p class="font-label-caps text-[10px] text-accent-amber">DIGITAL</p>
+          <div>
+            <h3 class="font-sans font-semibold text-[18px] text-on-surface group-hover:text-primary transition-colors leading-tight mb-1">Kawai ES920</h3>
+            <span class="font-sans font-semibold text-price-display text-secondary">$1,499</span>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            <span class="px-2 py-1 border border-outline-variant font-label-caps text-[10px] text-on-surface-variant">DIGITAL</span>
+            <span class="px-2 py-1 border border-outline-variant font-label-caps text-[10px] text-on-surface-variant">88 KEYS</span>
+          </div>
+          <p class="font-sans text-body-md text-on-surface-variant line-clamp-2">
+            The ES920 brings Kawai's Responsive Hammer Compact III action to a portable frame, delivering expressive playability wherever you perform.
+          </p>
+          <button class="btn-outline-amber font-label-caps text-label-caps py-3 min-h-[48px] w-full mt-1 uppercase">
+            VIEW DETAILS
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Korg Kronos 88 ── -->
+      <div class="product-card group p-4 reveal" data-category="synthesizer">
+        <div class="aspect-square mb-5 overflow-hidden bg-surface-container-lowest">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvIkO5CvkgOH9OudpCqQB13s9bJY0akfE-6wl6y6sXRl2cJjTYD6tdUkIY94K1kjA3QMUQZG-PcjV4F1uyKbeBObWkj5-d3YfNB0lXaqGSGs_JKGL58SZECaT3zVdKNGPHGzmv0aDpP0TVUSV9A_07QAAyArtfeZR-6P_Ee4nhj1t8DNcgfM8Os7rBm9XfJLUbDfLgURnPe8_N93acsCbpK4VgA7gIIpFMP1MqsKhj3-BaEUh_5VJ8J-ACZbKgk1YeE7FY5jvziTk"
+            alt="Korg Kronos 88 Synthesizer"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+        <div class="flex flex-col gap-3">
+          <p class="font-label-caps text-[10px] text-accent-amber">SYNTHESIZER</p>
+          <div>
+            <h3 class="font-sans font-semibold text-[18px] text-on-surface group-hover:text-primary transition-colors leading-tight mb-1">Korg Kronos 88</h3>
+            <span class="font-sans font-semibold text-price-display text-secondary">$3,799</span>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            <span class="px-2 py-1 border border-outline-variant font-label-caps text-[10px] text-on-surface-variant">SYNTHESIZER</span>
+            <span class="px-2 py-1 border border-outline-variant font-label-caps text-[10px] text-on-surface-variant">9 ENGINES</span>
+          </div>
+          <p class="font-sans text-body-md text-on-surface-variant line-clamp-2">
+            Nine distinct synthesis engines housed in a single flagship instrument — from SGX-2 grand piano to the CX-3 vintage organ and beyond.
+          </p>
+          <button class="btn-outline-amber font-label-caps text-label-caps py-3 min-h-[48px] w-full mt-1 uppercase">
+            VIEW DETAILS
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Nord Stage 4 88 ── -->
+      <div class="product-card group p-4 reveal" data-category="stage-piano" style="transition-delay: 0.08s;">
+        <div class="aspect-square mb-5 overflow-hidden bg-surface-container-lowest">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0qYfZrX22nHi1Rn6uOlk1MHDBGA2RmkhdJ26p_P5P2aqu-ZltbgiRMorsbi3VH_Hbxe-VLM280TFNxgJ2pHUHemWu3YXWm3gCwr9q0OCLlvD5KOPKQL7XdwAsoiT1gX7MkVdttqKGSSME34HetQEOA8pxlYgtSKD19EtH4TFPxkiz4j5g-uSbgv93WboN1ZwYzRuBdz5PKZ9O9mzNlAZLpHvkyfXFwUye1dwIqGM28bz2Ru1O9uf2yR4dNJvb0sVzo5NPPsubjgg"
+            alt="Nord Stage 4 88 Stage Piano"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+        <div class="flex flex-col gap-3">
+          <p class="font-label-caps text-[10px] text-accent-amber">STAGE PIANO</p>
+          <div>
+            <h3 class="font-sans font-semibold text-[18px] text-on-surface group-hover:text-primary transition-colors leading-tight mb-1">Nord Stage 4 88</h3>
+            <span class="font-sans font-semibold text-price-display text-secondary">$4,999</span>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            <span class="px-2 py-1 border border-outline-variant font-label-caps text-[10px] text-on-surface-variant">STAGE PIANO</span>
+            <span class="px-2 py-1 border border-outline-variant font-label-caps text-[10px] text-on-surface-variant">4-LAYER</span>
+          </div>
+          <p class="font-sans text-body-md text-on-surface-variant line-clamp-2">
+            The ultimate live keyboard — seamless layering of pianos, organs, and synths with the iconic Nord clarity and reliability built for the stage.
+          </p>
+          <button class="btn-outline-amber font-label-caps text-label-caps py-3 min-h-[48px] w-full mt-1 uppercase">
+            VIEW DETAILS
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Yamaha U1 Upright ── -->
+      <div class="product-card group p-4 reveal" data-category="upright" style="transition-delay: 0.16s;">
+        <div class="aspect-square mb-5 overflow-hidden bg-surface-container-lowest">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl8XInyp_f6--WDhEIqVnrBHLvji1qGmkF03n8JWCY4iAkfcdlbsLyPWfRnCtJtl9BmbLHWH9Tj9UtV2YSm6rdsbcS83h-aXPrW5AQa4G8dBNBBuh1TVdElyNTbjaocxaGUFV2I2hjusQkrmO6Q-2U7w6dsAUQVvrUSpCtxXFQLtMaruAlvytz-aNHf03IwMFmsCdwpZynWjNoEH8VrAsBnJ1ka8TzF1wNy1EIqXG9aIf5TGshgmUY7wjdg03pb2f_Ws8GOC_b3ps"
+            alt="Yamaha U1 Upright Piano"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+        <div class="flex flex-col gap-3">
+          <p class="font-label-caps text-[10px] text-accent-amber">UPRIGHT</p>
+          <div>
+            <h3 class="font-sans font-semibold text-[18px] text-on-surface group-hover:text-primary transition-colors leading-tight mb-1">Yamaha U1 Upright</h3>
+            <span class="font-sans font-semibold text-price-display text-secondary">$8,999</span>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            <span class="px-2 py-1 border border-outline-variant font-label-caps text-[10px] text-on-surface-variant">UPRIGHT</span>
+            <span class="px-2 py-1 border border-outline-variant font-label-caps text-[10px] text-on-surface-variant">121 CM</span>
+          </div>
+          <p class="font-sans text-body-md text-on-surface-variant line-clamp-2">
+            The world's best-selling upright piano — a benchmark instrument with a warm, balanced tone suited to the practice room, studio, and home.
+          </p>
+          <button class="btn-primary font-label-caps text-label-caps py-3 min-h-[48px] w-full mt-1 uppercase">
+            REQUEST QUOTE
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════ -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant/10 py-12 md:py-16">
+    <div class="px-5 md:px-16 max-w-[1440px] mx-auto">
+      <div class="flex flex-col md:flex-row md:justify-between gap-10">
+        <div class="flex flex-col gap-3">
+          <h2 class="font-display text-[22px] text-primary">Deo's Catalog</h2>
+          <p class="font-sans text-body-md text-on-surface-variant max-w-[220px] leading-relaxed">
+            Premium instruments curated for the discerning musician.
+          </p>
+        </div>
+        <div class="flex flex-col gap-4">
+          <h4 class="font-label-caps text-label-caps text-primary">KONTAK</h4>
+          <div class="flex flex-col gap-3">
+            <a href="https://wa.me/6281234567890" target="_blank"
+               class="flex items-center gap-3 text-on-surface-variant hover:text-accent-amber transition-colors min-h-[40px]">
+              <span class="material-symbols-outlined text-[18px] text-accent-amber">chat</span>
+              <span class="font-sans text-body-md">+62 812-3456-7890</span>
+            </a>
+            <div class="flex items-start gap-3 text-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px] text-accent-amber mt-0.5">location_on</span>
+              <span class="font-sans text-body-md leading-snug">Jl. Sudirman No. 123<br>Jakarta Selatan, 12190</span>
+            </div>
+            <a href="https://instagram.com/deoscatalog" target="_blank"
+               class="flex items-center gap-3 text-on-surface-variant hover:text-accent-amber transition-colors min-h-[40px]">
+              <span class="material-symbols-outlined text-[18px] text-accent-amber">photo_camera</span>
+              <span class="font-sans text-body-md">@deoscatalog</span>
+            </a>
+            <a href="mailto:deozulhasi00@gmail.com"
+               class="flex items-center gap-3 text-on-surface-variant hover:text-accent-amber transition-colors min-h-[40px]">
+              <span class="material-symbols-outlined text-[18px] text-accent-amber">mail</span>
+              <span class="font-sans text-body-md">deozulhasi00@gmail.com</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-10 pt-6 border-t border-outline-variant/10 text-center">
+        <p class="font-label-caps text-[10px] text-on-surface-variant/40 uppercase tracking-widest">
+          © 2024 Deo's Catalog. Instruments for the Discerning Musician.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════════
+       SCRIPTS
+  ════════════════════════════════════════════ -->
+  <script>
+    // ── Mobile nav overlay ──
+    const hamburgerBtn      = document.getElementById('hamburger-btn');
+    const hamburgerIcon     = document.getElementById('hamburger-icon');
+    const mobileNavOverlay  = document.getElementById('mobile-nav-overlay');
+    const closeNavBtn       = document.getElementById('close-nav-btn');
+
+    function openMobileNav() {
+      mobileNavOverlay.classList.add('open');
+      mobileNavOverlay.removeAttribute('aria-hidden');
+      hamburgerIcon.textContent = 'menu';
+      hamburgerBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+      mobileNavOverlay.classList.remove('open');
+      mobileNavOverlay.setAttribute('aria-hidden', 'true');
+      hamburgerIcon.textContent = 'menu';
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburgerBtn.addEventListener('click', () => {
+      mobileNavOverlay.classList.contains('open') ? closeMobileNav() : openMobileNav();
+    });
+    closeNavBtn.addEventListener('click', closeMobileNav);
+
+    // ── Navbar darken on scroll ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.style.backgroundColor = window.scrollY > 50
+        ? 'rgba(18,20,20,0.96)'
+        : '';
+    }, { passive: true });
+
+    // ── Filter pills ──
+    const filterPills   = document.querySelectorAll('.filter-pill');
+    const productCards  = document.querySelectorAll('#product-grid [data-category]');
+
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        // Update active pill state
+        filterPills.forEach(p => {
+          p.classList.remove('active');
+          p.classList.add('text-on-surface-variant', 'border-outline-variant');
+          p.classList.remove('text-[#000]');
+        });
+        pill.classList.add('active');
+        pill.classList.remove('text-on-surface-variant', 'border-outline-variant');
+
+        const filter = pill.dataset.filter;
+
+        productCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // ── Scroll reveal ──
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Trigger hero reveal immediately (above fold)
+    setTimeout(() => {
+      document.querySelectorAll('.reveal').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) {
+          el.classList.add('visible');
+        }
+      });
+    }, 100);
+
+    // ── Mobile product card press feedback ──
+    document.querySelectorAll('.product-card').forEach(card => {
+      card.addEventListener('touchstart', () => {
+        card.style.transform = 'scale(0.98)';
+        card.style.transition = 'transform 0.15s ease';
+      }, { passive: true });
+      card.addEventListener('touchend', () => {
+        card.style.transform = 'scale(1)';
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>
